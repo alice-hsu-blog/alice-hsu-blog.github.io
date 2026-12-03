@@ -6,7 +6,7 @@
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('pager')==='category')document.documentElement.setAttribute('data-pager','category')}catch(e){}</script>
 {{- $desc := "" }}
 {{- with .Description }}{{ $desc = . }}{{ else }}{{ with .Params.summary }}{{ $desc = . }}{{ else }}{{ if and .IsPage .Content }}{{ $desc = .Summary }}{{ else }}{{ $desc = site.Params.description }}{{ end }}{{ end }}{{ end }}
-<meta name="description" content="{{ $desc | plainify | truncate 160 "..." }}">
+<meta name="description" content="{{ $desc | plainify | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 "..." }}">
 {{- with site.Params.keywords }}
 <meta name="keywords" content="{{ delimit . ", " }}">
 {{- end }}
@@ -34,7 +34,7 @@
 {{- end }}
 {{ partial "opengraph.html" . }}
 {{ partial "twitter_cards.html" . }}
-<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "url" site.BaseURL | jsonify | safeJS }}</script>
+{{ partial "structured-data.html" . }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {{- /* 字體：中文用 Noto Serif TC，英文字母和數字用 Newsreader。

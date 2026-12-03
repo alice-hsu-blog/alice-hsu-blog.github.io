@@ -1,0 +1,35 @@
+{{- /* 給搜尋引擎看的結構化資料（schema.org）。文章頁標成 BlogPosting，其他頁標成 WebSite */}}
+{{- $author := dict "@type" "Person" "name" (.Params.author | default site.Params.defaultAuthor) "url" ("about/" | absLangURL) }}
+{{- $data := dict }}
+{{- if and .IsPage (eq .Section "posts") }}
+  {{- $desc := "" }}
+  {{- with .Description }}{{ $desc = . }}{{ else }}{{ with .Params.summary }}{{ $desc = . }}{{ else }}{{ $desc = .Summary }}{{ end }}{{ end }}
+  {{- $data = dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" ($desc | plainify | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 "...")
+    "url" .Permalink
+    "mainEntityOfPage" .Permalink
+    "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
+    "inLanguage" site.Language.LanguageCode
+    "author" $author
+    "publisher" $author
+    "isPartOf" (dict "@type" "Blog" "name" site.Title "url" site.Home.Permalink)
+  }}
+  {{- with .Params.cover }}{{ $data = merge $data (dict "image" (. | absURL)) }}{{ end }}
+  {{- with .Params.categories }}{{ $data = merge $data (dict "articleSection" (index . 0)) }}{{ end }}
+  {{- with .Params.tags }}{{ $data = merge $data (dict "keywords" (delimit . ", ")) }}{{ end }}
+{{- else }}
+  {{- $data = dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" site.Title
+    "url" site.Home.Permalink
+    "description" site.Params.description
+    "inLanguage" site.Language.LanguageCode
+    "author" $author
+  }}
+{{- end }}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
