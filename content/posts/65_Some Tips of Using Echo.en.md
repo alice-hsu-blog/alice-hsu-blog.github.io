@@ -6,7 +6,7 @@ slug = 'Some Tips of Using Echo'
 summary = 'Today I want to share a few tips that make Echo even easier to use.'
 cover = '/images/Post/63/0.png'
 cover_on_post = true
-categories = ['Resources']
+categories = ['Tools I Made']
 author_twitter_handle = '@Alicehsu77' 
 og_type = 'article'
 [lightbox]

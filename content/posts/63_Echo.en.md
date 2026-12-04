@@ -6,7 +6,7 @@ slug = 'echo-reading-to-writing'
 summary = """Why doesn't reading more actually help my writing? How do you turn someone else's way with words into your own?"""
 cover = '/images/Post/63/0.png'
 cover_on_post = true
-categories = ['Resources']
+categories = ['Tools I Made']
 author_twitter_handle = '@Alicehsu77' 
 og_type = 'article'
 [lightbox]
