@@ -18,6 +18,8 @@ footer:
   personal: "個人網站"
   elsewhere: "其他網站"
   rss_feed: "RSS 訂閱"
+  copy_rss: "複製 RSS 訂閱連結"
+  copied: "已複製"
 
 home:
   contact: "來信"

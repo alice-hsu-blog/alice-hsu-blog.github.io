@@ -350,6 +350,11 @@ a.pager-item:hover .t { color: var(--accent); }
 .foot-cols a:hover { color: var(--accent); }
 .copy { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 44px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 12px; letter-spacing: .08em; }
 .copy a:hover { color: var(--accent); }
+/* RSS：點一下複製連結，連結外面出現虛線框，上方浮出「已複製」 */
+.copy-link { position: relative; outline: 1px dashed transparent; outline-offset: 3px; border-radius: 2px; transition: outline-color .2s; }
+.copy-link.is-copied { outline-color: var(--accent); color: var(--accent); }
+.copy-link::after { content: attr(data-copied); position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%, 4px); padding: 3px 10px; border: 1px solid var(--accent); border-radius: 3px; background: var(--bg); color: var(--accent); font-size: 12px; letter-spacing: .08em; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.copy-link.is-copied::after { opacity: 1; transform: translate(-50%, 0); }
 .webring { margin-top: 20px; opacity: .55; transition: opacity .2s; }
 .webring:hover, .webring:focus-within { opacity: 1; }
 .webring-box { display: inline-block; border: 1px solid var(--rule); background: var(--surface); padding: 6px 10px; color: var(--muted); font-size: 9px; letter-spacing: .04em; line-height: 1.6; }

@@ -136,6 +136,35 @@
     }
   }
 
+  // RSS：點一下複製 feed 網址，顯示虛線框和「已複製」；兩種複製方法都失敗才照常打開 .xml
+  var copyText = function (text) {
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok ? Promise.resolve() : Promise.reject();
+    };
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(fallback);
+    return fallback();
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('.copy-link'), function (link) {
+    var timer;
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      copyText(link.dataset.copy).then(function () {
+        link.classList.add('is-copied');
+        clearTimeout(timer);
+        timer = setTimeout(function () { link.classList.remove('is-copied'); }, 1800);
+      }, function () { location.href = link.href; });
+    });
+  });
+
   // 搜尋
   var dialog = document.getElementById('search');
   var searchBtn = document.getElementById('search-btn');

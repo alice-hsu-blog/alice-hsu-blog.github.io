@@ -30,7 +30,12 @@
     <a href="{{ .RelPermalink }}">{{ i18n "footer.ai_usage_policy" | default .Title }}</a>
     {{- end }}
     {{- range site.Menus.footer }}
+    {{- if strings.HasSuffix .URL "index.xml" }}
+    {{- /* RSS：點一下複製這個語言的 feed 完整網址（main.js），沒有 JavaScript 時照常打開 .xml */}}
+    <a class="copy-link" href="{{ partial "menu-url.html" . }}" data-copy="{{ absLangURL .URL }}" data-copied="{{ i18n "footer.copied" }}" title="{{ i18n "footer.copy_rss" }}">{{ partial "menu-name.html" . }}</a>
+    {{- else }}
     <a href="{{ partial "menu-url.html" . }}">{{ partial "menu-name.html" . }}</a>
+    {{- end }}
     {{- end }}
   </p>
   {{- if eq site.Language.Lang "en" }}

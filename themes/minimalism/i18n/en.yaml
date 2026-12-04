@@ -18,6 +18,8 @@ footer:
   personal: "Personal site"
   elsewhere: "Elsewhere"
   rss_feed: "RSS feed"
+  copy_rss: "Copy the RSS feed link"
+  copied: "Copied"
 
 home:
   contact: "Email"
