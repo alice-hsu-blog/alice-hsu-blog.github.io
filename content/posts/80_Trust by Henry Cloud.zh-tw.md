@@ -4,7 +4,7 @@ draft = false
 title = '信賴是人生最珍貴的資源：讀《為信任立界線》'
 slug = 'trust by Dr. cloud'
 summary = '信任是整個生命的燃料'
-cover = '/images/Post80home.jpg'
+cover = '/images/Post/80/1.jpg'
 cover_on_post = false
 categories = ['閱讀 · 反思']
 author_twitter_handle = '@Alicehsu77' 
@@ -15,7 +15,7 @@ og_type = 'article'
   enabled = true
   lastRow = 'center'
 +++
-<p align="center"><img src="/images/Post80home.jpg" alt="為信任立界線 書封" width="300"></p>
+<p align="center"><img src="/images/Post/80/1.jpg" alt="為信任立界線 書封" width="300"></p>
 
 最近讀完 Dr. Henry Cloud 的[《為信任立界線》](https://www.books.com.tw/products/0011029652)。
 
