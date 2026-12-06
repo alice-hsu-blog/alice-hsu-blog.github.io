@@ -66,7 +66,7 @@ list:
   stats: "{{ .Posts }} posts, {{ .Words }} words in total"
   years: "Filter by year"
   all: "All"
-  random: "Random post"
+  random: "Random"
   featured: "Featured"
 
 featured:

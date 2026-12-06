@@ -152,14 +152,17 @@ main { --main-pb: clamp(56px, 9vw, 120px); min-height: 60vh; padding-block: clam
 .list.cats a { grid-template-columns: minmax(0, 1fr) auto; padding-block: 16px; }
 .list.cats .t { font-size: 19px; letter-spacing: .06em; }
 .list.cats .n { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
-/* 「文章」頁：標題右邊是統計，下面是精選，再下面一列年份按鈕和隨機選一篇 */
+/* 「文章」頁：標題右邊是統計，下面是精選，再下面一列年份按鈕和隨機 */
 .list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; margin-bottom: 24px; }
 .list-head .page-title { margin: 0; }
 .stats { margin: 0; color: var(--muted); font-size: 14px; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
 .years { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: 36px; }
-.year-btns { display: flex; flex-wrap: wrap; gap: 10px; }
-.years button { display: inline-flex; align-items: center; gap: 8px; padding: 5px 16px 1px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 14px; letter-spacing: .1em; font-variant-numeric: tabular-nums; transition: background-color .2s ease, color .2s ease; }
-.years button:hover, .years button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.year-btns { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+/* 按鈕沒有外框；目前選的那個有底線，其他的平常沒有，滑過時底線從左往右劃出來（顏色、粗細和年份標題下面那條線一樣）；選到的和滑過的字變成主題色 */
+.years button { display: inline-flex; align-items: center; gap: 8px; padding: 5px 0 1px; border: 0; border-radius: 0; background: linear-gradient(var(--rule), var(--rule)) no-repeat 0 100% / 0 1px; color: var(--muted); font-size: 14px; letter-spacing: .1em; font-variant-numeric: tabular-nums; transition: color .2s ease, background-size .35s ease; }
+.years button:hover, .years button:focus-visible, .years button[aria-pressed="true"] { background-size: 100% 1px; }
+.years button:hover, .years button[aria-pressed="true"] { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .years button { transition: color .2s ease; } }
 .years svg { position: relative; top: -2px; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .featured { margin-bottom: 36px; }
 .featured h2 { font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: .2em; margin: 0 0 10px; }

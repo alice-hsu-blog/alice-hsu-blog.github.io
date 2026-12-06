@@ -66,7 +66,7 @@ list:
   stats: "寫了 {{ .Posts }} 篇文章、總共 {{ .Words }} 個字"
   years: "依年份篩選"
   all: "全部"
-  random: "隨機選一篇"
+  random: "隨機"
   featured: "精選"
 
 featured:
