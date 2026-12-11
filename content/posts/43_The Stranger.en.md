@@ -1,7 +1,7 @@
 +++
 date = '2026-05-02T11:30:00-05:00'
 draft = false
-title = 'The Stranger'
+title = 'A Stranger'
 slug = 'the stranger'
 summary = 'So why is it that meeting someone at a particular moment can determine, for the rest of a lifetime, whether they become family or friend?'
 cover = ''

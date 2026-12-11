@@ -39,7 +39,7 @@ After I finished, I got curious and looked up some interviews with Lee, and foun
 
 > Every summer when I go back, I get off the plane, and between the plane and the airport there's that metal plate by the open gate. Every time I walk out of that cold cabin, full of that artificial air-conditioned smell, and step onto the plate, the smell rushes right up to meet me.[^4]
 
-Here's what I wrote earlier in ["The Stranger"](/posts/2026/05/the-stranger/):
+Here's what I wrote earlier in ["A Stranger"](/posts/2026/05/the-stranger/):
 
 > landing at Taoyuan Airport, walking from the plane through the jet bridge, the familiar humid heaviness hit my skin all at once
 
