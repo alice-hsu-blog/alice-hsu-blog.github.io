@@ -37,6 +37,6 @@ og_type: "article"
 
 ---
 
-註 1：此部落格的 AI 使用原則，請見[這篇文章](/zh-tw/ai-usage-policy/)。
+註 1：感謝我的先生 [Samuel](https://mhyeh.github.io/) 幫我架設網站以及技術支援。
 <br>
-註 2：感謝我的先生 [Samuel](https://mhyeh.github.io/) 幫我架設網站以及技術支援。
+註 2：此部落格的 AI 使用原則，請見[這篇文章](/zh-tw/ai-usage-policy/)。

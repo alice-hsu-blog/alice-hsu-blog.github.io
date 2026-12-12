@@ -21,8 +21,8 @@ og_type: "article"
   class=" w-49"
 >}}
 
-### Alice Hsu
-Taiwanese, Christian, currently living in Wisconsin, USA.
+
+Hi, I'm Alice Hsu, a Taiwanese Christian currently living in Wisconsin, USA.
 
 I love creating, most often through words and music, as a way of conversing with myself and with others.
 
@@ -32,6 +32,6 @@ If you have any thoughts, feel free to write to me: mail\@alicehsu.blog
 
 ---
 
-Note 1: For this blog's AI usage policy, please see [this article](/ai-usage-policy/).
-<br>
-Note 2: Thanks to my husband [Samuel](https://mhyeh.github.io/) for setting up this website and providing technical support.
+Thanks to my husband, [Samuel](https://mhyeh.github.io/), who helped me set up this website and keeps it running.
+
+Curious how I use AI on this blog? Here's my [AI usage policy](/ai-usage-policy/).
