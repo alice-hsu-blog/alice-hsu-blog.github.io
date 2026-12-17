@@ -130,6 +130,11 @@ pageRef = "/prayer-request"
 weight = 30
 
 [[menus.main]]
+name = "nav.bookshelf"
+pageRef = "/bookshelf"
+weight = 35
+
+[[menus.main]]
 name = "nav.about"
 pageRef = "/about"
 weight = 40
@@ -149,6 +154,11 @@ weight = 20
 name = "nav.prayer"
 pageRef = "/prayer-request"
 weight = 30
+
+[[menus.site]]
+name = "nav.bookshelf"
+pageRef = "/bookshelf"
+weight = 35
 
 [[menus.site]]
 name = "nav.music"

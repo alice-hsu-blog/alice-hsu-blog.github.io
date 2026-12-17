@@ -1,0 +1,9 @@
+{{- /* 書的大小：用實體書的公分換算成畫面上的像素。
+     高度 1 公分 = 11 像素；厚度 1 公分 = 18 像素（故意比真實的書胖一些，書背才放得下字），最瘦 24 像素。
+     沒填就依書名自動給一個。回傳 (dict "w" 厚度 "h" 高度) */ -}}
+{{- $hash := hash.FNV32a .title -}}
+{{- $w := add 28 (mod $hash 12) -}}
+{{- $h := add 222 (mod (div $hash 12) 38) -}}
+{{- with .thickness_cm }}{{ $w = math.Max 24 (math.Round (mul (float .) 18)) }}{{ end -}}
+{{- with .height_cm }}{{ $h = math.Round (mul (float .) 11) }}{{ end -}}
+{{- return (dict "w" $w "h" $h) -}}

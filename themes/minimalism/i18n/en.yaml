@@ -4,6 +4,7 @@ nav:
   categories: "Categories"
   tags: "Tags"
   prayer: "Prayer"
+  bookshelf: "Bookshelf"
   about: "About"
   about_us: "About"
   music: "Music"
@@ -72,3 +73,16 @@ list:
 featured:
   red_chamber: "Dream of the Red Chamber series"
   red_chamber_note: "Reading & Reflection · 6 parts"
+
+bookshelf:
+  year_label: "Books I read in {{ .Year }}"
+  turn: "{{ .Title }} by {{ .Author }}, turn to the cover"
+  open_letter: "Open my post about {{ .Title }}"
+  open_card: "Open my note on {{ .Title }}"
+  cover_alt: "Cover of {{ .Title }}"
+  book_title: "{{ .Title }}"
+  read_more: "Read more"
+  read_more_zh: "Read more (in Chinese)"
+  series: "The whole series on this book"
+  publication: "{{ with .Publisher }}{{ . }}{{ end }}{{ if and .Publisher .Year }}, {{ end }}{{ with .Year }}{{ . }}{{ end }}"
+  close: "Close"

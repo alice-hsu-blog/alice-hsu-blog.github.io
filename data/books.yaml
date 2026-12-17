@@ -1,0 +1,209 @@
+# 書櫃（/bookshelf/）上的書。一本書一段，照讀完的先後往下加；同一年的書會排在同一排。
+#
+# 必填
+#   year      讀完的年份，決定放在哪一排
+#   title     書名（中文頁面的書背、沒有書封時的封面）
+#   author    作者
+#
+# 選填
+#   title_en / author_en   英文頁面用的書名、作者；不寫就用中文的
+#   cover     書封檔名，檔案放在 assets/bookshelf/；不寫就用書背的顏色做一個簡單的封面
+#   cover_en  英文頁面用的書封（例如英文原版的封面），檔案一樣放在 assets/bookshelf/；不寫就用 cover。
+#             書背顏色也會跟著英文頁面用的書封走
+#   post      寫過的讀書心得：content/ 底下的路徑，不含語言和副檔名。
+#             有寫 post 的書會夾一張米色信紙，點開是文章的開頭和「閱讀更多」。
+#             英文頁面：這篇有英文版就連英文版，沒有就連中文版。
+#   series    同一本書的系列文章，路徑同上，會列在信紙下方
+#   excerpt / excerpt_en   想自己指定信紙上的開頭幾句時才寫；不寫就自動取文章開頭
+#   note / note_en         沒有寫文章的書：白色卡片上的簡短心得
+#                          可以用 Markdown 加連結，例如 [〈篇名〉](/zh-tw/posts/2026/06/xxx/)
+#   publisher / publisher_en   出版社，顯示在信紙和卡片的作者下方；英文頁面沒寫 publisher_en 就用中文的
+#   published / published_en   出版年份，例如 2019；英文版年份不同時才寫 published_en，沒寫就用 published
+#   height_cm     實體書的高度（公分），例如 21
+#   thickness_cm  實體書的厚度（公分），例如 1.8
+#                 網站會自己換算成畫面上的大小；沒填就依書名自動給一個
+#   color     書背顏色（#RRGGBB）；不寫的話，有書封就用書封的底色，沒有就從一組顏色裡依書名挑
+#   text_color  書背字的顏色；不寫就依書背顏色自動挑深色或淺色
+
+- year: 2026
+  title: 我與貍奴不出門
+  author: 黃麗群
+  publisher: 時報出版
+  published: 2019
+  height_cm: 21
+  thickness_cm: 1.44
+  cover: cat.jpg
+  post: /posts/47_Reading Sabrina Huang's Essay and fictions
+
+- year: 2026
+  title: 海邊的房間
+  author: 黃麗群
+  publisher: 時報出版
+  published: 2024
+  height_cm: 21
+  thickness_cm: 1.44
+  post: /posts/47_Reading Sabrina Huang's Essay and fictions
+  cover: room.jpg
+
+- year: 2026
+  title: 背後歌
+  author: 黃麗群
+  publisher: 聯合文學
+  published: 2013
+  height_cm: 19
+  thickness_cm: 1.16
+  post: /posts/47_Reading Sabrina Huang's Essay and fictions
+  cover: song.jpg
+
+- year: 2026
+  title: 感覺有點奢侈的事
+  author: 黃麗群
+  publisher: 九歌
+  published: 2014
+  height_cm: 19
+  thickness_cm: 1.32
+  post: /posts/47_Reading Sabrina Huang's Essay and fictions
+  cover: luxury.jpg
+
+- year: 2026
+  title: 不便利的便利店
+  author: 金浩然
+  publisher: 寂寞
+  published: 2022
+  height_cm: 20.8
+  thickness_cm: 1.52
+  cover: convenient.webp
+  note: 在回台灣的飛機上看的，溫暖明亮的一部小說。
+
+- year: 2026
+  title: 紅樓夢
+  author: 曹雪芹
+  publisher: 時報出版
+  published: 2016
+  height_cm: 23.8
+  thickness_cm: 4
+  post: /posts/49_Read Dream of the Red Chamber Series one
+  series:
+    - /posts/49_Read Dream of the Red Chamber Series one
+    - /posts/52_Dream Of the Red Chamber
+    - /posts/55_Dream Of the Red Chamber
+    - /posts/61_Dream Of the Red Chamber 61-80
+    - /posts/69_Dream of the Red Chamber 81-100
+    - /posts/73_Dream of the Red Chamber 101-120 chapters
+    - /posts/74_Quizzes of Dream of the Red Chamber
+  cover: dream.jpg
+
+- year: 2026
+  title: 尋琴者
+  author: 郭強生
+  publisher: 木馬文化
+  published: 2020
+  height_cm: 19
+  thickness_cm: 1.5
+  cover: piano.jpg
+  note: 彈琴的人就是會注意跟琴相關的事，就這樣點開這本書並且認識郭強生老師的。最喜歡的一句話：「能不能成為演奏家，到頭來真的沒那麼重要，重要的是，走過人生這一趟，到終了的時候，有沒有那個令你心安無悔的東西？」
+
+- year: 2026
+  title: 何不認真來悲傷
+  author: 郭強生
+  publisher: 天下文化
+  published: 2019
+  height_cm: 21
+  thickness_cm: 1.2
+  cover: sad.jpg
+  note: 郭強生老師的散文集，字字血跡斑斑。我看見了一個人對自己的痛苦認真哀慟的面貌。
+
+- year: 2026
+  title: 旅人
+  author: 胡晴舫
+  publisher: 八旗文化
+  published: 2018
+  height_cm: 19
+  thickness_cm: 1.52
+  cover: traveller.jpg
+  note: 對現代商業化旅遊的個人反思，冷靜的筆鋒蘊含批判與憐憫。讀完後寫了一首詩來回應：[〈走到世界的盡頭〉](/zh-tw/posts/2026/06/to-the-end-of-this-world/)
+
+- year: 2026
+  title: 進烤箱的好日子
+  title_en: A Perfect Day to Put Your Head in the Oven
+  author: 李佳穎
+  author_en: Lee Chia-Ying
+  publisher: 自轉星球文化
+  publisher_en: Penguin Random House
+  published: 2024
+  published_en: 2027
+  height_cm: 19
+  thickness_cm: 1.4
+  cover: oven.jpg
+  cover_en: oven_en.jpeg
+  post: /posts/79_A Perfect Day to Put your Head in the Oven
+
+- year: 2026
+  title: 小碎肉末
+  author: 李佳穎
+  publisher: 自轉星球文化
+  published: 2025
+  height_cm: 19
+  thickness_cm: 1.28
+  cover: meat.jpg
+  note: 李佳穎的短篇小說集，特別喜歡前幾篇：〈鬥陣〉、〈書、房子、震動〉以及〈上台〉。這幾篇小說在理性的盡頭創造出魔幻的空間。
+
+- year: 2026
+  title: 為信任立界線
+  title_en: Trust
+  author: 亨利 · 克勞德
+  author_en: Henry Cloud
+  publisher: 格子外面
+  publisher_en: Apiary
+  published: 2025
+  published_en: 2023
+  height_cm: 21
+  thickness_cm: 1.7
+  cover: trust.jpg
+  cover_en: trust_en.jpg
+  post: /posts/80_Trust by Henry Cloud
+
+- year: 2026
+  title: 茶館裡的嫌疑人
+  title_en: Vera Wong's Unsolicited Advice for Murderers
+  author: 陳梅玲
+  author_en: Jesse Q. Sutanto
+  publisher: 新經典文化
+  publisher_en: Berkley
+  published: 2026
+  published_en: 2023
+  height_cm: 14.8
+  thickness_cm: 2.26
+  cover: vera.webp
+  cover_en: vera_en.jpg
+  post: /posts/85_Vera Wongs Unsolicited Advice for Murderers
+
+- year: 2026
+  title: 風華：瘂弦經典詩歌賞析
+  author: 白靈
+  publisher: 秀威資訊
+  published: 2019
+  height_cm: 21
+  thickness_cm: 1.12
+  cover: poem.jpg
+  note: 讀這本書時，我喜歡來回讀好幾遍瘂弦先生的詩，沉澱一下、自己想想後，再讀白靈先生的解析。瘂弦先生的詩不好讀，不過韻律裡卻有一種極深沉的巨大力量，儘管多數時候我不是很明白，卻又隱隱約約感覺到文字背後深刻的情意。結果讀完後，對於其他太過淺白鬆散的詩都失去了胃口，這就是瘂弦先生的厲害之處啊。
+
+- year: 2025
+  title: 生活可以如此美好
+  author: 林文月
+  publisher: 天地圖書
+  published: 2002
+  height_cm: 21
+  thickness_cm: 2.5
+  post: /posts/4_Source of Creation
+  cover: life.jpg
+
+- year: 2025
+  title: 生命是一份厚禮
+  author: 吳鯤生
+  publisher: 校園書房
+  published: 2018
+  height_cm: 21
+  thickness_cm: 1
+  post: /posts/23_Book
+  cover: gift.jpg

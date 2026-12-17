@@ -1,0 +1,12 @@
+{{- /* 用路徑找文章：先找這個語言的版本，沒有就找另一個語言的。
+     回傳 (dict "page" 文章 "other" 是不是另一個語言的版本) */ -}}
+{{- $path := . -}}
+{{- $p := site.GetPage $path -}}
+{{- $other := false -}}
+{{- if not $p -}}
+  {{- range site.Sites -}}
+    {{- if not $p }}{{ with .GetPage $path }}{{ $p = . }}{{ $other = true }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $p }}{{ errorf "書櫃：data/books.yaml 裡的文章路徑找不到：%s" $path }}{{ end -}}
+{{- return (dict "page" $p "other" $other) -}}

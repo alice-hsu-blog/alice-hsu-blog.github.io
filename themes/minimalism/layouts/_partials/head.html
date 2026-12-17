@@ -49,6 +49,10 @@
 {{- end }}
 {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- if eq .Layout "bookshelf" }}
+{{- $shelfCSS := resources.Get "css/bookshelf.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $shelfCSS.RelPermalink }}" integrity="{{ $shelfCSS.Data.Integrity }}">
+{{- end }}
 {{- if .HasShortcode "embed-pdf" }}
 {{ partial "embed-pdf-head.html" . }}
 {{- end }}

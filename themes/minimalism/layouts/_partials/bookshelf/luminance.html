@@ -1,0 +1,8 @@
+{{- /* "#RRGGBB" 的相對亮度（WCAG 的算法），0 是全黑、1 是全白 */ -}}
+{{- $l := 0.0 -}}
+{{- range $i, $v := partial "bookshelf/rgb.html" . -}}
+  {{- $c := div (float $v) 255.0 -}}
+  {{- if le $c 0.03928 }}{{ $c = div $c 12.92 }}{{ else }}{{ $c = math.Pow (div (add $c 0.055) 1.055) 2.4 }}{{ end -}}
+  {{- $l = add $l (mul (index (slice 0.2126 0.7152 0.0722) $i) $c) -}}
+{{- end -}}
+{{- return $l -}}

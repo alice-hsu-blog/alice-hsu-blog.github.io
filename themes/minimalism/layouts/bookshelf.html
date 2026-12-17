@@ -1,0 +1,124 @@
+{{ define "main" }}
+{{- /* 書櫃：書本資料在 data/books.yaml，書封在 assets/bookshelf/ */}}
+{{- $en := eq site.Language.Lang "en" }}
+{{- $books := site.Data.books | default slice }}
+{{- $palette := slice "#2E3B2C" "#8E1F24" "#1F2A4A" "#B98A3A" "#9C7A86" "#4F6A82" "#6B7A3A" "#D8CDBB" "#A4553A" "#7E6E62" }}
+{{- $light := "#FBF6EC" }}{{ $dark := "#2A1A12" }}
+{{- $lightL := partial "bookshelf/luminance.html" $light }}{{ $darkL := partial "bookshelf/luminance.html" $dark }}
+{{- $years := slice }}
+{{- range $books }}{{ $years = $years | append .year }}{{ end }}
+{{- $years = $years | uniq | sort | collections.Reverse }}
+<div class="bookshelf">
+  <header>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+  </header>
+
+  {{- range $year := $years }}
+  {{- $list := where $books "year" $year }}
+  <section class="shelf-year" aria-label="{{ i18n "bookshelf.year_label" (dict "Year" $year) }}">
+    <h2>{{ $year }}</h2>
+    {{- $tallest := 0 }}
+    {{- range $list }}{{ $tallest = math.Max $tallest (partial "bookshelf/size.html" .).h }}{{ end }}
+    <div class="cell" style="--tallest:{{ $tallest }}"><div class="row">
+    {{- range $list }}
+    {{- $b := . }}
+    {{- $title := .title }}{{ $author := .author }}
+    {{- if $en }}{{ with .title_en }}{{ $title = . }}{{ end }}{{ with .author_en }}{{ $author = . }}{{ end }}{{ end }}
+    {{- /* 英文頁面上還是中文的書名、作者，要標 lang="zh-TW"，字型和報讀才會對 */}}
+    {{- $titleLang := cond (and $en (not .title_en)) ` lang="zh-TW"` "" | safeHTMLAttr }}
+    {{- $authorLang := cond (and $en (not .author_en) (ne .author (.author | replaceRE `[^\x00-\x7F]` ""))) ` lang="zh-TW"` "" | safeHTMLAttr }}
+    {{- $hash := hash.FNV32a .title }}
+    {{- $size := partial "bookshelf/size.html" . }}{{ $w := $size.w }}{{ $h := $size.h }}
+
+    {{- /* 書封：縮成 400px 寬的 WebP；順便讀出書封的底色 */}}
+    {{- $cover := false }}{{ $color := "" }}
+    {{- $coverFile := .cover }}
+    {{- if $en }}{{ with .cover_en }}{{ $coverFile = . }}{{ end }}{{ end }}
+    {{- with $coverFile }}
+      {{- with resources.Get (printf "bookshelf/%s" .) }}
+        {{- $img := .Filter images.AutoOrient }}
+        {{- $cover = $img.Resize "400x webp q80" }}
+        {{- $color = partial "bookshelf/cover-color.html" ($img.Resize "120x") }}
+      {{- else }}{{ errorf "書櫃：找不到書封 assets/bookshelf/%s" . }}{{ end }}
+    {{- end }}
+    {{- with .color }}{{ $color = . }}{{ end }}
+    {{- if not $color }}{{ $color = index $palette (mod $hash (len $palette)) }}{{ end }}
+    {{- /* 字色：在淺色和深色中挑跟書背對比比較高的那個 */}}
+    {{- $text := .text_color }}
+    {{- if not $text }}
+      {{- $L := partial "bookshelf/luminance.html" $color }}
+      {{- $cLight := div (add $lightL 0.05) (add $L 0.05) }}{{ $cDark := div (add $L 0.05) (add $darkL 0.05) }}
+      {{- $text = cond (ge $cLight $cDark) $light $dark }}
+    {{- end }}
+
+    {{- $kind := cond (isset . "post") "red" "white" }}
+    <div class="book {{ $kind }}" style="--w0:{{ $w }};--h0:{{ $h }};--c:{{ $color }};--t:{{ $text }}">
+      <button class="tab" type="button" aria-label="{{ i18n (cond (eq $kind "red") "bookshelf.open_letter" "bookshelf.open_card") (dict "Title" $title) }}"></button>
+      <button class="face" type="button" aria-label="{{ i18n "bookshelf.turn" (dict "Title" $title "Author" $author) }}" aria-pressed="false">
+        <span class="box">
+          <span class="pages"></span><span class="back-cover"></span><span class="top"></span><i class="bm"></i>
+          <span class="spine"><span class="t"{{ $titleLang }}>{{ $title }}</span><span class="a"{{ $authorLang }}>{{ $author }}</span></span>
+          {{- with $cover }}
+          <span class="front"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async" alt="{{ i18n "bookshelf.cover_alt" (dict "Title" $title) }}"></span>
+          {{- else }}
+          <span class="front gen"><span class="gt"{{ $titleLang }}>{{ $title }}</span><span class="ga"{{ $authorLang }}>{{ $author }}</span></span>
+          {{- end }}
+        </span>
+      </button>
+      <template>
+        <button class="x" type="button" aria-label="{{ i18n "bookshelf.close" }}">×</button>
+        <h3{{ $titleLang }}>{{ i18n "bookshelf.book_title" (dict "Title" $title) }}</h3>
+        <div class="meta">
+          <div{{ $authorLang }}>{{ $author }}</div>
+          {{- /* 出版社和出版年份，有填才顯示 */}}
+          {{- $publisher := $b.publisher }}
+          {{- $published := $b.published }}
+          {{- if $en }}{{ with $b.publisher_en }}{{ $publisher = . }}{{ end }}{{ with $b.published_en }}{{ $published = . }}{{ end }}{{ end }}
+          {{- if or $publisher $published }}
+          <div class="pub">{{ i18n "bookshelf.publication" (dict "Publisher" $publisher "Year" $published) }}</div>
+          {{- end }}
+        </div>
+        {{- with .post }}
+        {{- $found := partial "bookshelf/post.html" . }}
+        {{- $p := $found.page }}
+        {{- $zh := ne $p.Language.Lang "en" }}
+        {{- $excerpt := index $b (cond (and $en (not $found.other)) "excerpt_en" "excerpt") }}
+        {{- if not $excerpt }}
+          {{- /* 自動取文章開頭：只取內文段落，跳過提醒框、引文、圖片說明和註腳號碼 */}}
+          {{- $html := $p.Content | replaceRE `<div class="alert[\s\S]*?</div>` "" | replaceRE `<blockquote[\s\S]*?</blockquote>` "" | replaceRE `<figure[\s\S]*?</figure>` "" | replaceRE `<sup[\s\S]*?</sup>` "" }}
+          {{- $plain := delimit (findRE `<p[ >][\s\S]*?</p>` $html 6) (cond $zh "" " ") | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+          {{- $excerpt = cond $zh (cond (gt (strings.RuneCount $plain) 100) (printf "%s……" (substr $plain 0 100)) $plain) ($plain | truncate 240 "…") }}
+        {{- end }}
+        <div{{ if and $en $zh }} lang="zh-TW"{{ end }}>
+          <p class="ptitle">{{ $p.Title }}</p>
+          <p>{{ $excerpt }}</p>
+        </div>
+        <p class="more"><a href="{{ $p.RelPermalink }}" target="_blank" rel="noopener">{{ i18n (cond (and $en $zh) "bookshelf.read_more_zh" "bookshelf.read_more") }} →</a></p>
+        {{- with $b.series }}
+        <p class="ptitle">{{ i18n "bookshelf.series" }}</p>
+        <ol>
+          {{- range . }}
+          {{- $s := (partial "bookshelf/post.html" .).page }}
+          <li><a href="{{ $s.RelPermalink }}" target="_blank" rel="noopener"{{ if and $en (ne $s.Language.Lang "en") }} lang="zh-TW"{{ end }}>{{ $s.Title | replaceRE `^【[^】]*】` "" }}</a></li>
+          {{- end }}
+        </ol>
+        {{- end }}
+        {{- else }}
+        {{- $note := .note }}{{ $noteLang := "" }}
+        {{- if $en }}{{ with .note_en }}{{ $note = . }}{{ else }}{{ $noteLang = ` lang="zh-TW"` }}{{ end }}{{ end }}
+        <p{{ $noteLang | safeHTMLAttr }}>{{ $note | markdownify | replaceRE `<a href=` `<a target="_blank" rel="noopener" href=` | safeHTML }}</p>
+        {{- end }}
+        <p class="sign">— Alice</p>
+      </template>
+    </div>
+    {{- end }}
+    </div></div>
+  </section>
+  {{- end }}
+</div>
+
+<dialog class="letter" id="letter"><div class="paper" id="paper"></div></dialog>
+{{- $js := resources.Get "js/bookshelf.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

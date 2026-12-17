@@ -1,0 +1,23 @@
+{{- /* 書封的底色：分別取書封上、下、左、右四條邊最常出現的顏色，
+     挑跟另外三條邊最接近的那個（避開只出現在某一邊的圖案或字） */ -}}
+{{- $img := . -}}
+{{- $W := $img.Width }}{{ $H := $img.Height -}}
+{{- $th := int (math.Max 4 (div $H 18)) }}{{ $tw := int (math.Max 4 (div $W 12)) -}}
+{{- $edges := slice
+  ($img.Crop (printf "%dx%d Top" $W $th))
+  ($img.Crop (printf "%dx%d Bottom" $W $th))
+  ($img.Crop (printf "%dx%d Left" $tw $H))
+  ($img.Crop (printf "%dx%d Right" $tw $H)) -}}
+{{- $cands := slice -}}
+{{- range $edges }}{{ $cands = $cands | append (index .Colors 0).ColorHex }}{{ end -}}
+{{- $best := index $cands 0 }}{{ $bestD := -1.0 -}}
+{{- range $a := $cands -}}
+  {{- $ra := partial "bookshelf/rgb.html" $a -}}
+  {{- $d := 0.0 -}}
+  {{- range $b := $cands -}}
+    {{- $rb := partial "bookshelf/rgb.html" $b -}}
+    {{- $d = add $d (math.Sqrt (add (math.Pow (sub (index $ra 0) (index $rb 0)) 2) (math.Pow (sub (index $ra 1) (index $rb 1)) 2) (math.Pow (sub (index $ra 2) (index $rb 2)) 2))) -}}
+  {{- end -}}
+  {{- if or (lt $bestD 0.0) (lt $d $bestD) }}{{ $best = $a }}{{ $bestD = $d }}{{ end -}}
+{{- end -}}
+{{- return $best -}}

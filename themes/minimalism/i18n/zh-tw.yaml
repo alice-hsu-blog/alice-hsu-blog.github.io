@@ -4,6 +4,7 @@ nav:
   categories: "分類"
   tags: "標籤"
   prayer: "禱告"
+  bookshelf: "書櫃"
   about: "關於"
   about_us: "關於"
   music: "音樂作品"
@@ -72,3 +73,15 @@ list:
 featured:
   red_chamber: "《紅樓夢》系列連載"
   red_chamber_note: "閱讀 · 反思　共 6 篇"
+
+bookshelf:
+  year_label: "{{ .Year }} 年讀的書"
+  turn: "《{{ .Title }}》{{ .Author }}，翻到正面"
+  open_letter: "打開《{{ .Title }}》的讀書心得"
+  open_card: "打開《{{ .Title }}》的心得卡片"
+  cover_alt: "《{{ .Title }}》書封"
+  book_title: "《{{ .Title }}》"
+  read_more: "閱讀更多"
+  series: "這本書的整個系列"
+  publication: "{{ with .Publisher }}{{ . }}{{ end }}{{ if and .Publisher .Year }}，{{ end }}{{ with .Year }}{{ . }}{{ end }}"
+  close: "關上"

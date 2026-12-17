@@ -1,0 +1,5 @@
+{{- /* "#RRGGBB" → (slice R G B)，0–255 的整數 */ -}}
+{{- $h := strings.TrimPrefix "#" . -}}
+{{- $out := slice -}}
+{{- range slice 0 2 4 }}{{ $out = $out | append (int (printf "0x%s" (substr $h . 2))) }}{{ end -}}
+{{- return $out -}}
