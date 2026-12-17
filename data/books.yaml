@@ -95,13 +95,19 @@
 
 - year: 2026
   title: 尋琴者
+  title_en: The Piano Tuner
   author: 郭強生
+  author_en: Kuo Chiang-Sheng
   publisher: 木馬文化
+  publisher_en: Arcade Publishing
   published: 2020
+  published_en: 2023
   height_cm: 19
   thickness_cm: 1.5
   cover: piano.jpg
+  cover_en: piano_en.webp
   note: 彈琴的人就是會注意跟琴相關的事，就這樣點開這本書並且認識郭強生老師的。最喜歡的一句話：「能不能成為演奏家，到頭來真的沒那麼重要，重要的是，走過人生這一趟，到終了的時候，有沒有那個令你心安無悔的東西？」
+  note_en: "When you play the piano, anything piano-related just catches your eye. That's how I ended up opening this book and discovering Kuo Chiang-Sheng. My favorite line: \"Whether or not you become a performer doesn't really matter that much in the end. What matters is whether, when you reach the end of this journey through life, you have something that lets you feel at peace, with no regrets.\" (I read it in Chinese, so this is my own translation, not the official one.)"
 
 - year: 2026
   title: 何不認真來悲傷
