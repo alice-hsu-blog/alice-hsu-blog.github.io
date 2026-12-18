@@ -25,6 +25,42 @@
 #   color     書背顏色（#RRGGBB）；不寫的話，有書封就用書封的底色，沒有就從一組顏色裡依書名挑
 #   text_color  書背字的顏色；不寫就依書背顏色自動挑深色或淺色
 
+- year: 2025
+  title: 生活可以如此美好
+  author: 林文月
+  publisher: 天地圖書
+  published: 2002
+  height_cm: 21
+  thickness_cm: 2.5
+  post: /posts/4_Source of Creation
+  cover: life.jpg
+
+- year: 2025
+  title: 生命是一份厚禮
+  author: 吳鯤生
+  publisher: 校園書房
+  published: 2018
+  height_cm: 21
+  thickness_cm: 1
+  post: /posts/23_Book
+  cover: gift.jpg
+
+- year: 2025
+  title: 臺灣漫遊錄
+  title_en: "Taiwan Travelogue: A Novel"
+  author: 楊雙子
+  author_en: Yang Shuang-Zi  
+  publisher: 春山出版
+  publisher_en: Graywolf Press
+  published: 2020
+  published_en: 2024
+  height_cm: 21
+  thickness_cm: 1.66
+  note: 讀這本書必須要配飯！
+  note_en: Do not read this on an empty stomach!
+  cover: taiwantravelogue.jpg
+  cover_en: taiwantravelogue_en.jpg
+
 - year: 2026
   title: 我與貍奴不出門
   author: 黃麗群
@@ -193,23 +229,3 @@
   thickness_cm: 1.12
   cover: poem.jpg
   note: 讀這本書時，我喜歡來回讀好幾遍瘂弦先生的詩，沉澱一下、自己想想後，再讀白靈先生的解析。瘂弦先生的詩不好讀，不過韻律裡卻有一種極深沉的巨大力量，儘管多數時候我不是很明白，卻又隱隱約約感覺到文字背後深刻的情意。結果讀完後，對於其他太過淺白鬆散的詩都失去了胃口，這就是瘂弦先生的厲害之處啊。
-
-- year: 2025
-  title: 生活可以如此美好
-  author: 林文月
-  publisher: 天地圖書
-  published: 2002
-  height_cm: 21
-  thickness_cm: 2.5
-  post: /posts/4_Source of Creation
-  cover: life.jpg
-
-- year: 2025
-  title: 生命是一份厚禮
-  author: 吳鯤生
-  publisher: 校園書房
-  published: 2018
-  height_cm: 21
-  thickness_cm: 1
-  post: /posts/23_Book
-  cover: gift.jpg
