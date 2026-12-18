@@ -24,8 +24,14 @@ bash .claude/skills/upload/scripts/prep-images.sh
 
 - Resizes new/modified JPG/PNG under `static/images/` so the long edge is 1440px
   (portrait -> height, landscape -> width). Never upscales. Skips GIFs.
-- Then runs the user's exiftool command on the whole `static/images/` tree:
-  `exiftool -all= -tagsfromfile @ -icc_profile -overwrite_original .../static/images/ -r`
+- Resizes new/modified JPG/PNG book covers under `assets/bookshelf/` so the long
+  edge is 800px, re-saved as JPEG quality 75 (Hugo then serves them as 400px-wide
+  WebP, so this only needs to keep covers sharp, not match `static/images/`).
+  Never upscales. WebP covers are not resized.
+- Both steps bake any EXIF rotation into the pixels before metadata is stripped.
+- Then runs the user's exiftool command on the whole `static/images/` and
+  `assets/bookshelf/` trees:
+  `exiftool -all= -tagsfromfile @ -icc_profile -orientation -overwrite_original .../static/images/ .../assets/bookshelf/ -r`
 
 Relay the resize summary. If a file could not be read (`??` line), tell the user.
 
